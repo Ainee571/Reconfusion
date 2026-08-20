@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+      content="RECONFUSION SCANNER AI Security Assessment Report">
+
+<title>RECONFUSION SCANNER - Security Assessment</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #eef2f7;
+    color: #1f2937;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    line-height: 1.6;
+}
+
+.header {
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #1e293b
+        );
+
+    color: white;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 38px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    margin-top: 10px;
+    color: #cbd5e1;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 14px;
+    box-shadow:
+        0 5px 20px rgba(15, 23, 42, 0.08);
+}
+
+.meta-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.meta-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.meta-label {
+    color: #64748b;
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.meta-value {
+    margin-top: 5px;
+    font-size: 17px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.report-content {
+    line-height: 1.75;
+}
+
+.report-content h2 {
+    margin-top: 35px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+    color: #0f172a;
+}
+
+.report-content h3 {
+    margin-top: 25px;
+    color: #334155;
+}
+
+.report-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.report-content th {
+    background: #1e293b;
+    color: white;
+    padding: 13px;
+    text-align: left;
+}
+
+.report-content td {
+    border: 1px solid #e2e8f0;
+    padding: 12px;
+    vertical-align: top;
+}
+
+.report-content tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.report-content ul {
+    padding-left: 25px;
+}
+
+.report-content li {
+    margin-bottom: 7px;
+}
+
+.finding {
+    background: #f8fafc;
+    border-left: 5px solid #64748b;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+}
+
+.severity-critical {
+    border-left-color: #7f1d1d;
+}
+
+.severity-high {
+    border-left-color: #dc2626;
+}
+
+.severity-medium {
+    border-left-color: #d97706;
+}
+
+.severity-low {
+    border-left-color: #2563eb;
+}
+
+.severity-info {
+    border-left-color: #64748b;
+}
+
+.risk-summary {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.evidence {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 18px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: "Courier New", monospace;
+    white-space: pre-wrap;
+}
+
+.recommendation {
+    background: #f0fdf4;
+    border-left: 5px solid #16a34a;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    padding: 35px 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    background: #e2e8f0;
+}
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+
+    .header {
+        background: #0f172a;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .report-content table {
+        font-size: 13px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>RECONFUSION SCANNER</h1>
+
+    <p>
+        AI-Powered Cybersecurity Vulnerability Assessment
+    </p>
+
+</div>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="meta-grid">
+
+            <div class="meta-box">
+
+                <div class="meta-label">
+                    Target
+                </div>
+
+                <div class="meta-value">
+                    192.168.106.129
+                </div>
+
+            </div>
+
+            <div class="meta-box">
+
+                <div class="meta-label">
+                    Assessment Date
+                </div>
+
+                <div class="meta-value">
+                    Thu Aug 13 04:05:45 AM EDT 2026
+                </div>
+
+            </div>
+
+            <div class="meta-box">
+
+                <div class="meta-label">
+                    Analysis Engine
+                </div>
+
+                <div class="meta-value">
+                    Gemini 3.6 Flash
+                </div>
+
+            </div>
+
+            <div class="meta-box">
+
+                <div class="meta-label">
+                    Scanner Suite
+                </div>
+
+                <div class="meta-value">
+                    Nmap / Nikto / Nuclei / WhatWeb
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="report-content">
+
+            <div class="section">
+    <h2>1. Executive Summary</h2>
+    <p>A comprehensive, authorized vulnerability assessment was conducted against the target system at IP address <strong>192.168.106.129</strong>. The automated scanning suite utilized for this assessment included Nmap, Nikto, Nuclei, and WhatWeb. The primary objective was to identify exposed services, software misconfigurations, default credentials, and publicly known vulnerabilities to assist in defensive hardening for a university cybersecurity project.</p>
+    
+    <div class="risk-summary">
+        <p><strong>Overall Risk Level: CRITICAL</strong></p>
+        <p>The target system exhibits an exceptionally critical risk posture. Automated scans identified numerous high-severity and critical-severity vulnerabilities, including unauthenticated remote command execution backdoors, critical default administrative credentials, exposed legacy unencrypted remote access services, end-of-life (EOL) software stack components, and accessible credential backup files.</p>
+    </div>
+
+    <h3>Key Findings Summary:</h3>
+    <ul>
+        <li><strong>Backdoor Detection:</strong> Active vsftpd 2.3.4 backdoor signature (CVE-2011-2523) and a Metasploitable root shell service exposed on TCP port 1524.</li>
+        <li><strong>Critical Vulnerabilities:</strong> Apache Ghostcat vulnerability in AJP13 (CVE-2020-1938), Samba 3.0.20 vulnerabilities (CVE-2026-4480), and distcc service exposure (CVE-2004-2687).</li>
+        <li><strong>Weak & Default Credentials:</strong> Unauthenticated/empty password access to PostgreSQL superuser, default administrative passwords for VNC, and multiple weak credential sets for FTP.</li>
+        <li><strong>Web Application Security:</strong> PHP CGI argument injection vulnerability (CVE-2012-1823), exposed sensitive backup files containing cleartext credentials (<code>/#wp-config.php#</code>), public access to <code>phpMyAdmin</code>, directory listings, and active HTTP TRACE method.</li>
+        <li><strong>End-of-Life Stack:</strong> Obsolete versions of Linux kernel, Apache HTTPD (2.2.8), PHP (5.2.4), and OpenSSH (4.7p1) lacking security updates.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>2. Target Information</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Attribute</th>
+                <th>Assessment Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Target IP Address</strong></td>
+                <td>192.168.106.129</td>
+            </tr>
+            <tr>
+                <td><strong>Hostnames / CPE</strong></td>
+                <td>metasploitable.localdomain, irc.Metasploitable.LAN (cpe:/o:linux:linux_kernel)</td>
+            </tr>
+            <tr>
+                <td><strong>Assessment Date</strong></td>
+                <td>Thursday, August 13, 2026</td>
+            </tr>
+            <tr>
+                <td><strong>Assessment Type</strong></td>
+                <td>Automated Vulnerability Assessment & Service Enumeration</td>
+            </tr>
+            <tr>
+                <td><strong>Operating System Identified</strong></td>
+                <td>Ubuntu Linux / Generic Unix-based System</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>3. Discovered Services</h2>
+    <p>Nmap port scanning identified 23 open TCP ports running various network services:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Port / Protocol</th>
+                <th>Service Name</th>
+                <th>Discovered Banner / Software Version</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>21/tcp</td>
+                <td>ftp</td>
+                <td>vsftpd 2.3.4</td>
+            </tr>
+            <tr>
+                <td>22/tcp</td>
+                <td>ssh</td>
+                <td>OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)</td>
+            </tr>
+            <tr>
+                <td>23/tcp</td>
+                <td>telnet</td>
+                <td>Linux telnetd</td>
+            </tr>
+            <tr>
+                <td>25/tcp</td>
+                <td>smtp</td>
+                <td>Postfix smtpd</td>
+            </tr>
+            <tr>
+                <td>53/tcp</td>
+                <td>domain</td>
+                <td>ISC BIND 9.4.2</td>
+            </tr>
+            <tr>
+                <td>80/tcp</td>
+                <td>http</td>
+                <td>Apache httpd 2.2.8 ((Ubuntu) DAV/2)</td>
+            </tr>
+            <tr>
+                <td>111/tcp</td>
+                <td>rpcbind</td>
+                <td>2 (RPC #100000)</td>
+            </tr>
+            <tr>
+                <td>139/tcp</td>
+                <td>netbios-ssn</td>
+                <td>Samba smbd 3.X - 4.X (workgroup: WORKGROUP)</td>
+            </tr>
+            <tr>
+                <td>445/tcp</td>
+                <td>netbios-ssn</td>
+                <td>Samba smbd 3.0.20-Debian</td>
+            </tr>
+            <tr>
+                <td>512/tcp</td>
+                <td>exec</td>
+                <td>netkit-rsh rexecd</td>
+            </tr>
+            <tr>
+                <td>513/tcp</td>
+                <td>login</td>
+                <td>rlogin service active</td>
+            </tr>
+            <tr>
+                <td>514/tcp</td>
+                <td>shell</td>
+                <td>rsh service active</td>
+            </tr>
+            <tr>
+                <td>1099/tcp</td>
+                <td>java-rmi</td>
+                <td>GNU Classpath grmiregistry</td>
+            </tr>
+            <tr>
+                <td>1524/tcp</td>
+                <td>bindshell</td>
+                <td>Metasploitable root shell</td>
+            </tr>
+            <tr>
+                <td>2049/tcp</td>
+                <td>nfs</td>
+                <td>NFS v2-4 (RPC #100003)</td>
+            </tr>
+            <tr>
+                <td>2121/tcp</td>
+                <td>ccproxy-ftp?</td>
+                <td>FTP proxy service</td>
+            </tr>
+            <tr>
+                <td>3306/tcp</td>
+                <td>mysql</td>
+                <td>MySQL Server</td>
+            </tr>
+            <tr>
+                <td>5432/tcp</td>
+                <td>postgresql</td>
+                <td>PostgreSQL DB 8.3.0 - 8.3.7</td>
+            </tr>
+            <tr>
+                <td>5900/tcp</td>
+                <td>vnc</td>
+                <td>VNC (protocol 3.3)</td>
+            </tr>
+            <tr>
+                <td>6000/tcp</td>
+                <td>X11</td>
+                <td>X11 (access denied)</td>
+            </tr>
+            <tr>
+                <td>6667/tcp</td>
+                <td>irc</td>
+                <td>UnrealIRCd</td>
+            </tr>
+            <tr>
+                <td>8009/tcp</td>
+                <td>ajp13</td>
+                <td>Apache Jserv (Protocol v1.3)</td>
+            </tr>
+            <tr>
+                <td>8180/tcp</td>
+                <td>http</td>
+                <td>Apache Tomcat/Coyote JSP engine 1.1</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>4. Security Posture</h2>
+    <p>Based strictly on the scanner outputs, the target system displays a critically compromised security posture. Defense-in-depth principles are completely absent across all layers:</p>
+    <ul>
+        <li><strong>Authentication Weaknesses:</strong> Database servers and administrative interfaces are configured with default, weak, or blank credentials.</li>
+        <li><strong>Software Lifecycle Management:</strong> Nearly every service exposed is running a version that has reached End-of-Life (EOL) and contains published high-impact vulnerabilities.</li>
+        <li><strong>Insecure Protocols & Services:</strong> Obsolete and unencrypted administration protocols (Telnet, RSH, Rlogin, unauthenticated VNC, raw bindshell) are exposed directly to the network.</li>
+        <li><strong>Information Disclosure:</strong> Web services expose server banners, detailed PHP environment information via <code>phpinfo.php</code>, browsable file system directories, and configuration backup files containing administrative passwords.</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>5. Vulnerability Findings</h2>
+
+    <div class="finding">
+        <h3>vsftpd 2.3.4 Backdoor Signature</h3>
+        <p><span class="severity-critical">Severity: Critical</span></p>
+        <p><strong>Affected Service:</strong> FTP / vsftpd (TCP Ports 21 / 6200)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nmap: 21/tcp open ftp vsftpd 2.3.4</code><br>
+            <code>Nuclei: [CVE-2011-2523] [tcp] [critical] 192.168.106.129:6200</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The installed version of vsftpd (2.3.4) matches the signature of an infected archive release that contains a malicious backdoor on port 6200.</p>
+        <p><strong>Potential Impact:</strong> Arbitrary system command execution with elevated root privileges, leading to complete machine compromise.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Immediately terminate the vsftpd daemon. Remove vsftpd version 2.3.4 and install a clean, up-to-date release from official distribution repositories.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>Apache Tomcat AJP File Read / Inclusion (Ghostcat)</h3>
+        <p><span class="severity-critical">Severity: Critical</span></p>
+        <p><strong>Affected Service:</strong> Apache JServ Protocol (AJP13) (TCP Port 8009)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [CVE-2020-1938] [tcp] [critical] 192.168.106.129:8009</code></p>
+        </div>
+        <p><strong>Explanation:</strong> Apache Tomcat AJP connector allows unauthenticated read and file inclusion capabilities via the AJP protocol when misconfigured or unpatched.</p>
+        <p><strong>Potential Impact:</strong> Unauthenticated attackers can read application web root files, configuration files containing credentials, or execute arbitrary code if file upload functionality exists.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Upgrade Apache Tomcat to a supported patched release. If AJP services are not required, disable the AJP connector in <code>server.xml</code> or restrict network access to localhost only.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>PostgreSQL Blank / Default Superuser Account Credentials</h3>
+        <p><span class="severity-critical">Severity: Critical</span></p>
+        <p><strong>Affected Service:</strong> PostgreSQL Database (TCP Port 5432)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [pgsql-empty-password] [javascript] [critical] 192.168.106.129:5432</code><br>
+            <code>Nuclei: [postgres-default-logins] [javascript] [high] 192.168.106.129:5432 [passwords="postgres",usernames="postgres"]</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The PostgreSQL database server allows administrative login using default administrative accounts (<code>postgres</code>) with either a blank password or default password identical to the username.</p>
+        <p><strong>Potential Impact:</strong> Full access to modify, dump, or drop all databases, and potentially execute system commands via database superuser functions.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Assign a strong, complex password to the <code>postgres</code> superuser account. Configure <code>pg_hba.conf</code> to enforce secure md5/scram-sha-256 authentication and restrict network access.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>Samba Server Remote Version Vulnerability</h3>
+        <p><span class="severity-critical">Severity: Critical</span></p>
+        <p><strong>Affected Service:</strong> Samba smbd (TCP Port 445 / 139)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [CVE-2026-4480:version] [javascript] [critical] 192.168.106.129:445 ["3.0.20"]</code><br>
+            <code>Nuclei: [samba-detect] [javascript] [info] 192.168.106.129:445 ["Samba 3.0.20-Debian"]</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The system is running Samba version 3.0.20-Debian, which is affected by multiple severe vulnerabilities associated with legacy SMB implementation handling.</p>
+        <p><strong>Potential Impact:</strong> Remote code execution or unauthorized access to network file shares.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Upgrade Samba to a supported, modern release. Disable SMBv1 protocol in Samba configuration (<code>min protocol = SMB2</code>).</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>PHP CGI Argument Injection Vulnerability</h3>
+        <p><span class="severity-high">Severity: High</span></p>
+        <p><strong>Affected Service:</strong> Apache HTTP Server / PHP 5.2.4 (TCP Port 80)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [CVE-2012-1823] [http] [high] http://192.168.106.129/index.php?-d+allow_url_include%3don+-d+auto_prepend_file%3dphp%3a//input</code></p>
+        </div>
+        <p><strong>Explanation:</strong> PHP running in CGI configuration fails to properly sanitize query string command-line arguments, allowing URL options to modify PHP runtime directives.</p>
+        <p><strong>Potential Impact:</strong> Remote arbitrary PHP code execution on the web server.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Upgrade PHP to a supported stable version and ensure PHP is executed via secure FPM/FastCGI implementations rather than legacy CGI command-line wrappers.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>VNC Unauthenticated / Weak Password Access</h3>
+        <p><span class="severity-high">Severity: High</span></p>
+        <p><strong>Affected Service:</strong> VNC Server (TCP Port 5900)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [vnc-default-login] [javascript] [high] 192.168.106.129:5900 [passwords="password123"]</code><br>
+            <code>Nuclei: [vnc-default-login] [javascript] [high] 192.168.106.129:5900 [passwords="password"]</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The VNC graphical remote desktop server accepts trivial, weak passwords (<code>password</code> and <code>password123</code>).</p>
+        <p><strong>Potential Impact:</strong> Unauthorized graphical desktop access, granting direct control over the interactive user session.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Update VNC credentials to enforce a strong password policy, enforce network level access controls, or tunnel VNC traffic strictly over SSH.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>Distcc Daemon Vulnerability Presence</h3>
+        <p><span class="severity-high">Severity: High</span></p>
+        <p><strong>Affected Service:</strong> Distcc Compilation Service (TCP Port 3632)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [CVE-2004-2687] [tcp] [high] 192.168.106.129:3632</code></p>
+        </div>
+        <p><strong>Explanation:</strong> Distcc daemon is accessible without restriction, exposing a vulnerability where compile tasks can be submitted directly.</p>
+        <p><strong>Potential Impact:</strong> Remote command execution under the account running the distcc daemon.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Disable distccd if not required for distributed compilation, or restrict allowed clients using IP access control lists (<code>--allow</code> option).</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>FTP Weak Default Passwords & Anonymous Access Enabled</h3>
+        <p><span class="severity-high">Severity: High</span></p>
+        <p><strong>Affected Service:</strong> FTP Service (TCP Port 21)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nuclei: [ftp-weak-credentials] [tcp] [high] username="ftp", passwords: "password", "123456", "default", "stingray", "toor", "pass1", "nas", "guest"</code><br>
+            <code>Nuclei: [ftp-anonymous-login] [tcp] [medium] 192.168.106.129:21</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The FTP service permits anonymous access and uses common, easily guessable password credentials across multiple user accounts.</p>
+        <p><strong>Potential Impact:</strong> Unauthorized read/write file system access via FTP.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Disable anonymous FTP login if unnecessary. Change all FTP user passwords to unique, strong passwords.</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>Exposed Configuration Backup File Containing Credentials</h3>
+        <p><span class="severity-high">Severity: High</span></p>
+        <p><strong>Affected Service:</strong> Apache HTTP Server (TCP Port 80)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nikto: GET /#wp-config.php#: #wp-config.php# file found. This file contains the credentials.</code></p>
+        </div>
+        <p><strong>Explanation:</strong> An editor backup file (<code>/#wp-config.php#</code>) was left exposed in the web root directory. Web servers frequently render backup extensions as plain text rather than executing them as PHP.</p>
+        <p><strong>Potential Impact:</strong> Disclosure of database connection credentials, API keys, and internal site secret keys.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Immediately remove the exposed file <code>/#wp-config.php#</code> from the web root and ensure web server configurations deny access to temporary backup files (e.g., <code>~</code>, <code>.bak</code>, <code>#</code>).</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>HTTP TRACE Method Enabled (Cross-Site Tracing)</h3>
+        <p><span class="severity-medium">Severity: Medium</span></p>
+        <p><strong>Affected Service:</strong> Apache Web Server (TCP Port 80)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nikto: TRACE /: HTTP TRACE method is active which suggests the host is vulnerable to XST.</code><br>
+            <code>Nuclei: [http-trace:trace-request] [http] [info] http://192.168.106.129</code></p>
+        </div>
+        <p><strong>Explanation:</strong> The HTTP TRACE method is enabled on the web server, which reflects the full client request back in the response body.</p>
+        <p><strong>Potential Impact:</strong> Can be leveraged in Cross-Site Tracing (XST) attacks to steal HTTP-only cookies and authorization headers in conjunction with Cross-Site Scripting (XSS).</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Add <code>TraceEnable Off</code> to the main Apache configuration file (<code>httpd.conf</code> or <code>apache2.conf</code>).</p>
+        </div>
+    </div>
+
+    <div class="finding">
+        <h3>Unprotected Interactive Root Shell (Bindshell)</h3>
+        <p><span class="severity-critical">Severity: Critical</span></p>
+        <p><strong>Affected Service:</strong> Root Shell (TCP Port 1524)</p>
+        <div class="evidence">
+            <p><strong>Scanner Evidence:</strong></p>
+            <p><code>Nmap: 1524/tcp open bindshell Metasploitable root shell</code></p>
+        </div>
+        <p><strong>Explanation:</strong> An unauthenticated raw shell listening directly on TCP port 1524 provides an immediate command shell with root privileges.</p>
+        <p><strong>Potential Impact:</strong> Unauthenticated, complete administrative control over the underlying operating system.</p>
+        <div class="recommendation">
+            <p><strong>Recommended Fix:</strong> Terminate the process listening on port 1524 and remove startup scripts or inetd/xinetd entries exposing the shell.</p>
+        </div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>6. Informational Findings</h2>
+    <p>The following observations provide operational context and identify secondary hardening opportunities:</p>
+    <ul>
+        <li><strong>Exposed Directory Indexing:</strong> Nikto identified browsable directories at <code>/doc/</code>, <code>/test/</code>, and <code>/icons/</code>. (Recommendation: Disable directory indexing using <code>Options -Indexes</code>).</li>
+        <li><strong>Sensitive Environment File (<code>phpinfo.php</code>):</strong> Nikto and Nuclei confirmed the availability of <code>/phpinfo.php</code> exposing PHP options, OS path structures, and module configurations. (Recommendation: Delete diagnostic PHP scripts from public web space).</li>
+        <li><strong>Exposed Administration Interface (<code>/phpMyAdmin/</code>):</strong> Web management interface discovered open to public requests. (Recommendation: Implement IP restricting rules or multi-factor authentication).</li>
+        <li><strong>Missing Modern HTTP Security Headers:</strong> Missing HTTP Strict Transport Security (HSTS), Content Security Policy (CSP), X-Frame-Options, and X-Content-Type-Options headers across port 80. (Recommendation: Add appropriate security headers via web server directives).</li>
+        <li><strong>Cleartext Administration Protocols Exposed:</strong> Telnet (23), RSH (512, 513, 514) are active. (Recommendation: Disable legacy r-services and Telnet; standardize exclusively on SSH).</li>
+        <li><strong>ETag Inode Leakage:</strong> Apache static file response headers disclose inode details (CVE-2003-1418). (Recommendation: Set <code>FileETag None</code> or <code>FileETag MTime Size</code> in Apache).</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>7. Tool Results Summary</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Scanner Tool</th>
+                <th>Execution Summary</th>
+                <th>Primary Findings Recorded</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Nmap</strong></td>
+                <td>Port & Service Version Scan (-sV)</td>
+                <td>23 open TCP services identified across various ports including FTP, SSH, Telnet, Web, SMB, Databases, and custom listener shells.</td>
+            </tr>
+            <tr>
+                <td><strong>Nikto</strong></td>
+                <td>Web Application Vulnerability Scan (Port 80)</td>
+                <td>Outdated Apache HTTPD 2.2.8, missing headers, active TRACE method, exposed phpinfo.php, browsable directories, exposed <code>/#wp-config.php#</code> file.</td>
+            </tr>
+            <tr>
+                <td><strong>Nuclei</strong></td>
+                <td>Template-based Threat & Vulnerability Detection</td>
+                <td>Identified PHP CGI injection (CVE-2012-1823), Ghostcat (CVE-2020-1938), Samba CVE-2026-4480, vsftpd backdoor signature (CVE-2011-2523), empty PostgreSQL password, default VNC passwords, default FTP credentials.</td>
+            </tr>
+            <tr>
+                <td><strong>WhatWeb</strong></td>
+                <td>Web Technology Fingerprinting</td>
+                <td>Fingerprinted Apache 2.2.8 (Ubuntu Linux), PHP 5.2.4-2ubuntu5.10, WebDAV 2, page title "Metasploitable2 - Linux".</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>8. Overall Risk Assessment</h2>
+    <div class="risk-summary">
+        <p><strong>Overall Target Severity Assessment: CRITICAL</strong></p>
+        <p><strong>Assessment Reasoning:</strong> The cumulative findings demonstrate an extreme security risk. The target hosts open remote backdoors (TCP 1524, TCP 6200), unauthenticated administrative database accounts (PostgreSQL on TCP 5432), weak VNC passwords (TCP 5900), remote code execution vectors in core web services (PHP CGI CVE-2012-1823, Apache Tomcat Ghostcat CVE-2020-1938), and sensitive configuration files containing plain-text database credentials (<code>/#wp-config.php#</code>). Immediate isolation and remediation are required.</p>
+    </div>
+</div>
+
+<div class="section">
+    <h2>9. Security Score</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Assigned Value</th>
+                <th>Context / Justification</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Calculated Security Score</strong></td>
+                <td><strong>12 / 100</strong> (Indicative / Critical Risk)</td>
+                <td>Score derived from multiple unauthenticated remote root shell access points, blank database credentials, exposed configuration files, and obsolete EOL components across almost all exposed services.</td>
+            </tr>
+        </tbody>
+    </table>
+    <p><em>Note: This security score is an indicative assessment value based strictly on scanner evidence collected during this assessment.</em></p>
+</div>
+
+<div class="section">
+    <h2>10. Priority Remediation Plan</h2>
+    
+    <h3>Priority 1: Immediate Threat Mitigation (Critical Exposure)</h3>
+    <ul>
+        <li><strong>Isolate the Target:</strong> Immediately remove the host from untrusted or public network segments using firewall rules.</li>
+        <li><strong>Remove Backdoors:</strong> Terminate the bindshell process listening on port 1524 and remove vsftpd 2.3.4 (port 6200 backdoor).</li>
+        <li><strong>Secure Database Access:</strong> Change the PostgreSQL <code>postgres</code> administrative user password to a secure password immediately and restrict local socket/MD5 access in <code>pg_hba.conf</code>.</li>
+        <li><strong>Remove Sensitive Files:</strong> Delete the <code>/#wp-config.php#</code> backup file and remove public access to <code>phpinfo.php</code>.</li>
+        <li><strong>Update VNC Authentication:</strong> Enforce strong authentication credentials on the VNC service (port 5900).</li>
+    </ul>
+
+    <h3>Priority 2: Protocol & Service Hardening (High Severity)</h3>
+    <ul>
+        <li><strong>Disable Obsolete Services:</strong> Disable unencrypted administrative protocols (Telnet on port 23, Rsh/Exec/Login on ports 512–514). Standardize management strictly on SSH.</li>
+        <li><strong>Remediate Web Server Vulnerabilities:</strong> Upgrade Apache HTTPD and PHP components to actively supported releases to remediate PHP CGI (CVE-2012-1823) and Tomcat AJP (CVE-2020-1938).</li>
+        <li><strong>Harden FTP Credentials:</strong> Disable anonymous FTP logins and change all weak/default FTP account passwords.</li>
+        <li><strong>Restrict Distcc Service:</strong> Limit distcc compiler daemon access to trusted build network IP ranges only.</li>
+    </ul>
+
+    <h3>Priority 3: General System Maintenance & Defensive Depth</h3>
+    <ul>
+        <li><strong>Upgrade End-of-Life Operating System:</strong> Perform a clean upgrade of the underlying Linux operating system and software stack to replace EOL packages (Apache 2.2.8, PHP 5.2.4, OpenSSH 4.7p1, Samba 3.0.20).</li>
+        <li><strong>Web Application Hardening:</strong> Disable HTTP TRACE method, turn off directory browsing (<code>Options -Indexes</code>), secure or restrict access to <code>phpMyAdmin</code>, and configure modern HTTP response headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options).</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>11. Final Security Assessment</h2>
+    <p>The target system located at <strong>192.168.106.129</strong> exhibits severe operational security risks across all evaluated layers. The presence of unauthenticated command shells, blank administrative passwords, obsolete software components, and exposed sensitive credential files renders the host highly vulnerable to compromise. Implementing the defensive remediation measures outlined in the Priority Remediation Plan will drastically reduce the target system's attack surface and establish an adequate security baseline.</p>
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+
+    <strong>RECONFUSION SCANNER</strong>
+    <br>
+
+    AI-Assisted Cybersecurity Assessment
+
+    <br><br>
+
+    Generated automatically from authorized security-scanning results.
+
+</div>
+
+</body>
+
+</html>
